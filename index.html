@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071426" />
+  <title>KITTY — الشتاء الذي حملناه إلى 2027</title>
+
+  <!-- خطوط عربية أدبية وعصرية + خط لاتيني أنيق لاسم KITTY -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- طبقة تساقط الثلوج متعددة الأعماق (خلفية + متوسطة + أمامية) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- طبقة وميض الضوء السينمائي عند الانتقال -->
+  <div id="light-sweep" class="light-sweep" aria-hidden="true"></div>
+
+  <!-- شريط التنقل الجانبي العائم -->
+  <nav class="side-nav" aria-label="التنقل بين فصول الحكاية">
+    <a href="#gate" class="nav-dot active" data-target="gate" aria-label="البداية">
+      <span class="nav-tooltip">البوابة الشتوية</span>
+    </a>
+    <a href="#transition" class="nav-dot" data-target="transition" aria-label="الانتقال إلى 2027">
+      <span class="nav-tooltip">2026 ← 2027</span>
+    </a>
+    <a href="#timeline" class="nav-dot" data-target="timeline" aria-label="حكايتنا">
+      <span class="nav-tooltip">محطات العام</span>
+    </a>
+    <a href="#letter" class="nav-dot" data-target="letter" aria-label="الرسالة">
+      <span class="nav-tooltip">رسالة إلى Kitty</span>
+    </a>
+    <a href="#notes" class="nav-dot" data-target="notes" aria-label="20 بطاقة">
+      <span class="nav-tooltip">20 بطاقة حب</span>
+    </a>
+    <a href="#envelopes" class="nav-dot" data-target="envelopes" aria-label="أظرف سرية">
+      <span class="nav-tooltip">أظرف الشتاء</span>
+    </a>
+    <a href="#gallery" class="nav-dot" data-target="gallery" aria-label="معرض الذكريات">
+      <span class="nav-tooltip">إطارات الذكرى</span>
+    </a>
+    <a href="#snowglobe" class="nav-dot" data-target="snowglobe" aria-label="الكرة الثلجية">
+      <span class="nav-tooltip">عالمنا الصغير</span>
+    </a>
+    <a href="#wishtree" class="nav-dot" data-target="wishtree" aria-label="شجرة الأمنيات">
+      <span class="nav-tooltip">أمنيات 2027</span>
+    </a>
+    <a href="#midnight" class="nav-dot" data-target="midnight" aria-label="منتصف الليل">
+      <span class="nav-tooltip">ليلة رأس السنة</span>
+    </a>
+    <a href="#final-gift" class="nav-dot" data-target="final-gift" aria-label="الهدية الأخيرة">
+      <span class="nav-tooltip">الهدية الأخيرة</span>
+    </a>
+  </nav>
+
+  <!-- زر العودة إلى الأعلى -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+    ↑
+  </button>
+
+  <!-- =====================================================================
+       SECTION A — THE SECRET WINTER GATE (البوابة الشتوية السرية)
+       ===================================================================== -->
+  <header id="gate" class="section gate-section">
+    <!-- خلفية القمر والجبال والقرية المضيئة -->
+    <div class="sky-backdrop" aria-hidden="true">
+      <div class="stars-layer"></div>
+      <div class="winter-moon"></div>
+      <div class="light-rays"></div>
+
+      <!-- مشهد الجبال والأشجار وأضواء القرية الذهبية البعيدة -->
+      <svg class="winter-horizon-svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mountainGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#13345b" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#071426" stop-opacity="1" />
+          </linearGradient>
+          <linearGradient id="mountainGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d2542" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#050e1c" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#mountainGrad1)" d="M0,250 L180,140 L360,230 L560,110 L790,225 L1020,125 L1250,210 L1440,145 L1440,360 L0,360 Z" />
+        <path fill="url(#mountainGrad2)" d="M0,285 L240,195 L460,275 L710,175 L950,270 L1190,185 L1440,260 L1440,360 L0,360 Z" />
+        <!-- نوافذ ذهبية دافئة في الأفق البعيد -->
+        <g class="distant-windows" fill="#ffd98e">
+          <rect x="290" y="278" width="5" height="7" rx="1" opacity="0.8" />
+          <rect x="302" y="281" width="4" height="6" rx="1" opacity="0.6" />
+          <rect x="640" y="268" width="6" height="8" rx="1" opacity="0.9" />
+          <rect x="652" y="272" width="5" height="6" rx="1" opacity="0.7" />
+          <rect x="1085" y="274" width="5" height="7" rx="1" opacity="0.85" />
+          <rect x="1098" y="270" width="6" height="8" rx="1" opacity="0.75" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container gate-container">
+      <!-- شجرة كريسماس مضيئة بنعومة في البوابة -->
+      <div class="gate-tree-wrap" aria-hidden="true">
+        <svg class="gate-tree-svg" viewBox="0 0 220 260">
+          <defs>
+            <radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D8B878" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#D8B878" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="evergreenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#215449" />
+              <stop offset="100%" stop-color="#0f2b25" />
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="130" r="105" fill="url(#treeGlow)" />
+          <rect x="98" y="212" width="24" height="30" rx="3" fill="#3a261d" />
+          <polygon points="110,28 58,105 162,105" fill="url(#evergreenGrad)" />
+          <polygon points="110,68 44,158 176,158" fill="url(#evergreenGrad)" />
+          <polygon points="110,112 30,214 190,214" fill="url(#evergreenGrad)" />
+          <!-- نجمة القمة -->
+          <polygon
+            class="twinkle-star"
+            points="110,12 114,22 125,22 116,29 119,39 110,33 101,39 104,29 95,22 106,22"
+            fill="#FFF4DF"
+          />
+          <!-- أضواء الشجرة المتلألئة -->
+          <circle class="tree-light l1" cx="110" cy="64" r="3.5" fill="#FFF4DF" />
+          <circle class="tree-light l2" cx="88" cy="92" r="3.5" fill="#D8B878" />
+          <circle class="tree-light l3" cx="132" cy="94" r="3.5" fill="#B9E6FF" />
+          <circle class="tree-light l4" cx="75" cy="138" r="4" fill="#D8B878" />
+          <circle class="tree-light l5" cx="112" cy="128" r="3.5" fill="#FFF4DF" />
+          <circle class="tree-light l6" cx="145" cy="142" r="4" fill="#8F3448" />
+          <circle class="tree-light l7" cx="62" cy="190" r="4" fill="#B9E6FF" />
+          <circle class="tree-light l8" cx="96" cy="182" r="4" fill="#D8B878" />
+          <circle class="tree-light l9" cx="130" cy="194" r="4" fill="#FFF4DF" />
+          <circle class="tree-light l10" cx="160" cy="186" r="4" fill="#D8B878" />
+        </svg>
+      </div>
+
+      <!-- البطاقة الزجاجية الرئيسية للبوابة -->
+      <div class="glass-card gate-card" id="gate-card">
+        <span class="chapter-pill">WINTER FAIRYTALE • 2026 — 2027</span>
+
+        <!-- EDIT HERE — KITTY NAME -->
+        <h1 class="gate-title">
+          «إلى <span class="latin-name" dir="ltr" data-kitty-name>Kitty</span>… إلى من جعلت لعام 2026 حكايةً لا تُنسى.»
+        </h1>
+
+        <p class="gate-subtitle">
+          «انتهى عامٌ كامل، لكن أجمل ما فيه لم ينتهِ… لقد دخلنا 2027 معًا.»
+        </p>
+
+        <p class="gate-credo">
+          «عامٌ كاملٌ مضى ونحن معًا، وها نحن نعبر إلى 2027، وما زالت الحكاية تكتب أجمل فصولها.»
+        </p>
+
+        <p class="english-micro" dir="ltr">
+          “One year. Countless little moments. One story still unfolding.”
+        </p>
+
+        <button id="open-story-btn" class="btn-primary gate-btn" type="button">
+          <span>افتحي حكايتنا</span>
+          <span class="btn-icon" aria-hidden="true">❄</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-story">
+    <!-- فاصل ندفات الثلج -->
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION B — THE 2026 → 2027 CINEMATIC TRANSITION
+         ===================================================================== -->
+    <section id="transition" class="section transition-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">لحظة العبور</span>
+          <h2 class="section-title">من آخر ليلة في 2026… إلى أول فجر في 2027</h2>
+        </div>
+
+        <div class="glass-card year-stage" id="year-stage">
+          <canvas id="year-particles-canvas" aria-hidden="true"></canvas>
+
+          <div class="years-display" dir="ltr" aria-label="الانتقال من عام 2026 إلى عام 2027">
+            <div class="year-box year-old" id="year-2026">
+              <span class="year-digits">2026</span>
+              <span class="year-frost-cap" aria-hidden="true"></span>
+            </div>
+
+            <div class="year-arrow" aria-hidden="true">
+              <span class="beam-track"><span class="beam-runner" id="beam-runner"></span></span>
+              <span class="arrow-glyph">→</span>
+            </div>
+
+            <div class="year-box year-new" id="year-2027">
+              <span class="year-digits">2027</span>
+              <span class="year-halo" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="transition-copy">
+            <p class="literary-quote">
+              «لم يكن مجرد عامٍ مرّ… بل عامٌ عشنا تفاصيله معًا.»
+            </p>
+            <p class="egyptian-warm">
+              «كملنا 2026 سوا، وبدأنا 2027 وإحنا لسه بنكتب حكايتنا.»
+            </p>
+          </div>
+
+          <button id="replay-year-btn" class="btn-ghost" type="button">
+            أعيدي لحظة العبور إلى 2027 ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION C — OUR YEAR, OUR STORY (رحلة العام ومحطاته)
+         ===================================================================== -->
+    <section id="timeline" class="section timeline-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">فصول الحكاية</span>
+          <h2 class="section-title">عامنا… وحكايتنا</h2>
+        </div>
+
+        <!-- المقطع الأدبي الأصيل -->
+        <blockquote class="glass-card literary-banner">
+          <p>
+            «ليس كل ما يجعل الحكايات عظيمة أحداثًا استثنائية؛ أحيانًا تكفي التفاصيل الصغيرة، والكلمات التي تأتي في وقتها، والضحكات التي تُخفّف ثقل الأيام. وهكذا، بين يومٍ وآخر، مضى 2026… حتى وجدنا أنفسنا نعبر إلى عامٍ جديد، وما زالت الحكاية تجمعنا.»
+          </p>
+        </blockquote>
+
+        <!-- الخط الزمني المتوهج مع التمرير -->
+        <div class="timeline-wrapper" id="timeline-wrapper">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+
+          <!-- EDIT HERE — TIMELINE -->
+          <div class="timeline-items" id="timeline-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION D — THE LETTER TO KITTY (رسالة لم تُكتب في ليلة واحدة)
+         ===================================================================== -->
+    <section id="letter" class="section letter-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">من القلب</span>
+          <h2 class="section-title">رسالة لم تُكتب في ليلة واحدة…</h2>
+        </div>
+
+        <article class="ivory-letter" id="ivory-letter">
+          <div class="letter-inner-border">
+            <!-- الختم الشمعي -->
+            <div class="wax-seal" aria-hidden="true" title="ختم شتوي خاص">
+              <span class="seal-emblem">❄♥</span>
+            </div>
+
+            <header class="letter-header">
+              <p class="letter-date-label">شتاء 2026 — مطلع 2027</p>
+              <h3 class="letter-heading">رسالة لم تُكتب في ليلة واحدة…</h3>
+            </header>
+
+            <!-- EDIT HERE — LOVE LETTER -->
+            <div class="letter-body" id="letter-body"></div>
+
+            <footer class="letter-footer">
+              <button id="replay-letter-btn" class="btn-ivory" type="button">
+                اقرئي الرسالة مرة أخرى ✒
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- مساحة للكتابة 1 -->
+    <section class="section write-section">
+      <div class="container">
+        <div class="glass-card write-card">
+          <label class="write-title" for="write-1">ردّك على الرسالة</label>
+          <textarea id="write-1" class="write-area" data-title="ردّك على الرسالة" rows="6" maxlength="600" placeholder="حسيتي بإيه وإنتي بتقريها؟"></textarea>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION E — 20 LITTLE LOVE NOTES (20 بطاقة شتوية صغيرة)
+         ===================================================================== -->
+    <section id="notes" class="section notes-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">هدايا صغيرة مخبأة</span>
+          <h2 class="section-title">20 بطاقة صغيرة من قلب 2026 إلى 2027</h2>
+          <p class="section-desc">اضغطي على أي بطاقة شتوية لتكشفي الرسالة المخبأة بداخلها</p>
+        </div>
+
+        <!-- EDIT HERE — MESSAGE CARDS -->
+        <div class="notes-grid" id="notes-grid"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION F — SECRET CHRISTMAS ENVELOPES (أظرف الكريسماس السرية)
+         ===================================================================== -->
+    <section id="envelopes" class="section envelopes-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">افتحيها في وقتها</span>
+          <h2 class="section-title">أظرف شتوية لكل لحظة</h2>
+          <p class="section-desc">اختاري الظرف الذي يناسب شعورك الآن ليُفتح أمامك</p>
+        </div>
+
+        <!-- EDIT HERE — ENVELOPES -->
+        <div class="envelopes-grid" id="envelopes-grid"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION G — THE WINTER MEMORY GALLERY (معرض إطارات الذكريات)
+         ===================================================================== -->
+    <section id="gallery" class="section gallery-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ألبوم الشتاء</span>
+          <h2 class="section-title">إطارات تنتظر أجمل لحظاتنا</h2>
+          <p class="section-desc">مساحات دافئة مهيأة لصورنا وذكرياتنا التي جمعها 2026 وما سيحمله 2027</p>
+        </div>
+
+        <!-- EDIT HERE — GALLERY PHOTOS -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION H — THE MAGIC SNOW GLOBE (الكرة الثلجية السحرية)
+         ===================================================================== -->
+    <section id="snowglobe" class="section globe-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">عالمنا الخاص</span>
+          <h2 class="section-title">الكرة الثلجية السحرية</h2>
+        </div>
+
+        <div class="globe-showcase">
+          <div class="snow-globe-stage" id="snow-globe-stage" role="button" tabindex="0" aria-label="حرّكي الكرة الثلجية">
+            <div class="globe-sphere">
+              <!-- سماء داخلية ونجوم -->
+              <div class="globe-sky"></div>
+              <!-- كانفاس الثلج والبريق داخل الكرة -->
+              <canvas id="globe-canvas" width="320" height="320" aria-hidden="true"></canvas>
+
+              <!-- المشهد الشتوي المصغر داخل الكرة (تلال ثلجية + كوخ دافئ + شجرة) -->
+              <svg class="globe-scene-svg" viewBox="0 0 320 320" aria-hidden="true">
+                <!-- تلال ثلجية -->
+                <path d="M10,245 Q90,210 175,240 T310,235 L310,320 L10,320 Z" fill="#d9eefc" />
+                <path d="M10,260 Q140,225 310,262 L310,320 L10,320 Z" fill="#f5faff" />
+
+                <!-- شجرة كريسماس مصغرة -->
+                <rect x="94" y="218" width="8" height="16" fill="#4a3123" />
+                <polygon points="98,145 72,185 124,185" fill="#173D35" />
+                <polygon points="98,168 66,218 130,218" fill="#1d4d43" />
+                <circle cx="98" cy="142" r="4" fill="#D8B878" />
+                <circle cx="88" cy="176" r="2.5" fill="#FFF4DF" />
+                <circle cx="108" cy="196" r="2.5" fill="#D8B878" />
+                <circle cx="84" cy="205" r="2.5" fill="#B9E6FF" />
+
+                <!-- كوخ شتوي دافئ -->
+                <rect x="165" y="192" width="66" height="44" rx="3" fill="#4c3327" />
+                <polygon points="158,194 198,162 238,194" fill="#8F3448" />
+                <polygon points="156,194 198,160 240,194 234,197 198,168 162,197" fill="#F5FAFF" />
+                <!-- مدخنة -->
+                <rect x="214" y="166" width="10" height="18" fill="#3a251c" />
+                <!-- نوافذ مضيئة بضوء ذهبي دافئ -->
+                <rect x="176" y="204" width="16" height="16" rx="2" fill="#ffd98e" />
+                <rect x="204" y="204" width="16" height="16" rx="2" fill="#ffd98e" />
+                <line x1="184" y1="204" x2="184" y2="220" stroke="#4c3327" stroke-width="1.5" />
+                <line x1="176" y1="212" x2="192" y2="212" stroke="#4c3327" stroke-width="1.5" />
+                <line x1="212" y1="204" x2="212" y2="220" stroke="#4c3327" stroke-width="1.5" />
+                <line x1="204" y1="212" x2="220" y2="212" stroke="#4c3327" stroke-width="1.5" />
+              </svg>
+
+              <!-- انعكاسات الزجاج -->
+              <div class="globe-glass-glare" aria-hidden="true"></div>
+            </div>
+
+            <!-- قاعدة الكرة الفاخرة -->
+            <div class="globe-pedestal">
+              <span class="pedestal-plaque" dir="ltr">KITTY • 2026 — 2027</span>
+            </div>
+          </div>
+
+          <p class="globe-caption">
+            «بعض اللحظات تشبه عوالم صغيرة… يكفي أن نتذكرها حتى يعود دفؤها.»
+          </p>
+
+          <button id="shake-globe-btn" class="btn-primary" type="button">
+            حرّكي عالمنا الصغير ❄
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION I — THE 2027 WISH TREE (شجرة أمنيات 2027)
+         ===================================================================== -->
+    <section id="wishtree" class="section wishtree-section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">أمنيات العام الجديد</span>
+          <h2 class="section-title">شجرة أمنيات 2027</h2>
+          <p class="section-desc">المسي أي زينة متلألئة على الشجرة لتكشفي أمنية نحملها معًا في 2027</p>
+        </div>
+
+        <div class="wishtree-layout">
+          <div class="tree-interactive-box">
+            <!-- شجرة الكريسماس الكبرى مع الزينات التفاعلية -->
+            <svg class="wish-tree-svg" viewBox="0 0 360 430" aria-hidden="true">
+              <defs>
+                <radialGradient id="wishTreeAura" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#D8B878" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#071426" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="pineTier" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22584c" />
+                  <stop offset="100%" stop-color="#112f28" />
+                </linearGradient>
+              </defs>
+              <circle cx="180" cy="215" r="170" fill="url(#wishTreeAura)" />
+              <rect x="160" y="355" width="40" height="48" rx="5" fill="#42291d" />
+              <ellipse cx="180" cy="404" rx="95" ry="12" fill="rgba(185,230,255,0.22)" />
+
+              <polygon points="180,44 102,155 258,155" fill="url(#pineTier)" />
+              <polygon points="180,104 78,248 282,248" fill="url(#pineTier)" />
+              <polygon points="180,174 52,356 308,356" fill="url(#pineTier)" />
+
+              <!-- شرائط إضاءة ذهبية منحنية -->
+              <path d="M126,136 Q180,162 234,136" fill="none" stroke="#D8B878" stroke-width="2" stroke-dasharray="4 6" opacity="0.75" />
+              <path d="M98,224 Q180,258 262,224" fill="none" stroke="#FFF4DF" stroke-width="2" stroke-dasharray="4 6" opacity="0.7" />
+              <path d="M72,320 Q180,360 288,320" fill="none" stroke="#D8B878" stroke-width="2" stroke-dasharray="4 6" opacity="0.75" />
+
+              <!-- نجمة القمة -->
+              <polygon
+                class="twinkle-star"
+                points="180,16 186,32 204,32 190,42 195,58 180,48 165,58 170,42 156,32 174,32"
+                fill="#D8B878"
+              />
+            </svg>
+
+            <!-- EDIT HERE — WISHES -->
+            <div class="ornaments-layer" id="ornaments-layer"></div>
+          </div>
+
+          <!-- بطاقة عرض الأمنية المختارة -->
+          <div class="glass-card wish-display-card" id="wish-display-card" aria-live="polite">
+            <span class="wish-badge" id="wish-badge">أمنية 2027</span>
+            <div class="wish-icon" id="wish-icon">✨</div>
+            <h3 class="wish-text" id="wish-text">اختاري كرة زينة من الشجرة لتظهر أمنيتها هنا…</h3>
+            <p class="wish-subtext" id="wish-subtext">كل زينة تحمل دعوة صادقة لعامٍ أهدأ وأجمل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION J — THE NEW YEAR MIDNIGHT SCENE (مشهد منتصف الليل)
+         ===================================================================== -->
+    <section id="midnight" class="section midnight-section reveal-section">
+      <div class="container">
+        <div class="glass-card midnight-card">
+          <div class="midnight-years-row" dir="ltr">
+            <span class="mini-year past">2026</span>
+            <span class="midnight-spark">✦</span>
+            <span class="mini-year current">2027</span>
+          </div>
+
+          <!-- ساعة منتصف الليل الفاخرة (توثيق بصري خالد للحظة العبور) -->
+          <div class="midnight-clock" aria-label="ساعة منتصف الليل تشير إلى الثانية عشرة">
+            <div class="clock-ring">
+              <span class="roman r12">XII</span>
+              <span class="roman r3">III</span>
+              <span class="roman r6">VI</span>
+              <span class="roman r9">IX</span>
+              <div class="clock-hand hour-hand"></div>
+              <div class="clock-hand minute-hand"></div>
+              <div class="clock-hand second-hand"></div>
+              <div class="clock-center-pin"></div>
+            </div>
+          </div>
+
+          <h2 class="midnight-headline">
+            «وداعًا 2026… أهلًا بعامٍ بدأناه معًا.»
+          </h2>
+
+          <p class="midnight-subtext">
+            «عامٌ مضى يحمل ذكرياته، وعامٌ جديد يفتح أبوابه لأمنيات لم تُكتب بعد.»
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span>❄</span><span class="divider-line"></span><span>✦</span><span class="divider-line"></span><span>❄</span>
+    </div>
+
+    <!-- =====================================================================
+         SECTION K — THE FINAL GIFT (الهدية الأخيرة)
+         ===================================================================== -->
+    <section id="final-gift" class="section final-gift-section reveal-section">
+      <div class="container">
+        <div class="gift-spotlight" aria-hidden="true"></div>
+        <canvas id="gift-particles-canvas" aria-hidden="true"></canvas>
+
+        <div class="section-header">
+          <span class="section-tag">ختام الحكاية وبدايتها</span>
+          <h2 class="section-title">هدية أخيرة في ليلة الشتاء</h2>
+        </div>
+
+        <div class="gift-stage">
+          <!-- صندوق الهدية ثلاثي الأبعاد -->
+          <div class="gift-box-3d" id="gift-box-3d">
+            <div class="gift-lid" id="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-ribbon"></div>
+            </div>
+            <div class="gift-body">
+              <div class="body-ribbon-v"></div>
+              <div class="body-ribbon-h"></div>
+            </div>
+          </div>
+
+          <button id="open-final-gift-btn" class="btn-primary gift-btn" type="button">
+            افتحي هديتك الأخيرة 🎁
+          </button>
+
+          <!-- الرسالة الختامية التي تظهر عند فتح الهدية -->
+          <div class="ivory-letter final-letter-reveal" id="final-letter-reveal" aria-hidden="true">
+            <div class="letter-inner-border">
+              <p class="final-greeting">
+                إلى <span class="latin-name" dir="ltr" data-kitty-name>Kitty</span>…
+              </p>
+              <p>
+                شكرًا لأننا عشنا 2026 معًا، ولأننا لم نترك الحكاية عند آخر صفحة من العام، بل حملناها معنا إلى 2027.
+              </p>
+              <p>
+                قد لا نعرف كل ما تخبئه الأيام القادمة، لكننا نستطيع أن نستقبلها بقلوبٍ ممتنة لما مضى، ومتفائلة بما هو آتٍ.
+              </p>
+              <p>
+                كل سنة وأنتِ بخير يا <span class="latin-name" dir="ltr" data-kitty-name>Kitty</span>. وكل سنة والحكاية لها فصل جديد.
+              </p>
+
+              <!-- EDIT HERE — SENDER SIGNATURE -->
+              <p class="sender-signature" id="sender-signature">
+                بكل الحب، [اكتب اسمك هنا]
+              </p>
+
+              <p class="final-english-tag" dir="ltr">
+                “2026 was a chapter. 2027 is the next page.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أمنية Kitty -->
+    <section class="section write-section">
+      <div class="container">
+        <div class="glass-card write-card">
+          <label class="write-title" for="write-wish">🌟 اكتبي أمنيتك لـ 2027</label>
+          <textarea id="write-wish" class="write-area" data-title="أمنيتي لـ 2027" rows="5" maxlength="600" placeholder="نفسك في إيه السنة دي؟"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- تجميع الرسائل وإرسالها -->
+    <section id="send-words" class="section write-section">
+      <div class="container">
+        <div class="glass-card write-card">
+          <h2 class="write-title">كل اللي كتبتيه 💌</h2>
+          <p id="write-preview" class="write-preview" aria-live="polite"></p>
+          <button id="write-send" class="btn-primary" type="button">ابعتي الرسالة على واتساب</button>
+          <p class="write-note">هيفتح واتساب والرسالة جاهزة، دوسي زرار الإرسال هناك.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تكبير الصور (Lightbox Modal) -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="عرض الإطار">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content glass-card">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="إغلاق">✕</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" class="btn-ghost" type="button">السابق</button>
+        <button id="lightbox-next" class="btn-ghost" type="button">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>صُنع بكل دفء لأجل <span class="latin-name" dir="ltr" data-kitty-name>Kitty</span> • 2026 — 2027</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
